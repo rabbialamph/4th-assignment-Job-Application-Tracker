@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind & DaisyUI -->
+     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+     <!-- font awesome -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>Job Tracker</title>
+</head>
+<body class="bg-gray-100 p-4 md:p-6 lg:p-10">
+
+<div class="md:gap-6">
+    <div class="text-3xl font-bold text-blue-950 mt-4 md:mt-8">
+        Job Application Tracker
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5 mt-5">
+      <div class="bg-white shadow-md rounded-2xl pl-5 py-4">
+        <h3 class="text-blue-950 font-medium">Total</h3>
+        <p id="totalCount" class="text-blue-950 text-2xl font-bold">0</p>
+      </div>
+
+      <div class="bg-white shadow-md rounded-2xl pl-5 py-4">
+        <h3 class="text-blue-950 font-medium">Interview</h3>
+        <p id="interviewCount" class="text-green-600 text-2xl font-bold">0</p>
+      </div>
+
+      <div class="bg-white shadow-md rounded-2xl pl-5 py-4">
+        <h3 class="text-blue-950 font-medium">Rejected</h3>
+        <p id="rejectedCount" class="text-red-600 text-2xl font-bold">0</p>
+      </div>
+    </div>
+</div>
+
+<section  class="mt-10">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+        <h2 class="text-1xl font-bold text-blue-950">Available Jobs</h2>
+        <p id="tabCount" class="text-gray-600"></p>
+    </div>
+
+ <div class="flex flex-wrap gap-3 mt-4 mb-6">
+  <button class="btn bg-sky-600 text-white px-10 py-2 rounded-lg" data-btn="all">All</button>
+  <button class="btn bg-gray-200 px-4 py-2 rounded-lg" data-btn="interview">Interview</button>
+  <button class="btn bg-gray-200 px-4 py-2 rounded-lg" data-btn="rejected">Rejected</button>
+</div>
+
+</section>
+
+<div id="jobCounter" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 mt-5"></div>
+
+<div id="emptyState" class="hidden text-center mt-10">
+    <img src="jobs.png" alt="" class="mx-auto w-20 mb-4">
+    <h3 class="text-xl font-semibold">No Jobs Available</h3>
+    <p class="text-gray-500">Check back soon for new job opportunities</p>
+</div>
+
+    
+<script src="job.js"></script>
+</body>
